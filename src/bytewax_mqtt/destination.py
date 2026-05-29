@@ -10,12 +10,18 @@ class MQTTSinkPartition(StatelessSinkPartition):
         port: int,
         username: str,
         password: str,
-    ):  
-        #username_pw_set
+    ):
+        # username_pw_set
         self._client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
         if username:
             self._client.username_pw_set(username, password)
         self._client.connect(host, int(port))
+        def on_disconnect(client, userdata, rc):
+            if rc != 0:
+                print('Unexpected MQTT disconnection. Will auto-reconnect')
+            client.reconnect()
+        self._client.on_disconnect = on_disconnect
+
     def write_batch(self, chunks: list):
         if not chunks:
             return
