@@ -22,6 +22,7 @@ class MQTTSinkPartition(StatelessSinkPartition):
                 client.reconnect()
         self._client.on_disconnect = on_disconnect
         self._client.loop_forever()
+        print(f'MQTT listner started on {host}:{port}')
 
     def write_batch(self, chunks: list):
         if not chunks:
