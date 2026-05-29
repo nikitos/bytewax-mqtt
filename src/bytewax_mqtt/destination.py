@@ -16,8 +16,8 @@ class MQTTSinkPartition(StatelessSinkPartition):
         if username:
             self._client.username_pw_set(username, password)
         self._client.connect(host, int(port))
-        def on_disconnect(client, userdata, rc):
-            if rc != 0:
+        def on_disconnect(client, userdata, flags, reason_code, properties):
+            if reason_code != 0:
                 print('Unexpected MQTT disconnection. Will auto-reconnect')
                 client.reconnect()
         self._client.on_disconnect = on_disconnect
