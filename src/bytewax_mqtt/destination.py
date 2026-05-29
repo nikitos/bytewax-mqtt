@@ -19,8 +19,9 @@ class MQTTSinkPartition(StatelessSinkPartition):
         def on_disconnect(client, userdata, rc):
             if rc != 0:
                 print('Unexpected MQTT disconnection. Will auto-reconnect')
-            client.reconnect()
+                client.reconnect()
         self._client.on_disconnect = on_disconnect
+        self._client.loop_forever()
 
     def write_batch(self, chunks: list):
         if not chunks:
